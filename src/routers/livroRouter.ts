@@ -16,16 +16,16 @@ router.get("/api/livros", (req: Request, res: Response) => {
 })
 
 router.get("/:id", (req: Request, res: Response) => {
-    // const id = req.params.id
-    // const produto = livro.find((produto) => produto.titulo == Number(id))
+    const id = req.params.id
+    const livros = livro.find((livros) => livros.titulo == String(id))
 
-    // if (produto) {
-    //     res.send(produto)
+    if (livros) {
+        res.send(livros)
 
-    // } else {
-    //     res.status(404).json({ message: 'Produto não encontrado' })
+    } else {
+        res.status(404).json({ message: 'Livro não encontrado' })
 
-    // }
+    }
 })
 
 router.post("/", (req: Request, res: Response) => {
@@ -36,11 +36,36 @@ router.post("/", (req: Request, res: Response) => {
 })
 
 router.put("/:id", (req: Request, res: Response) => {
+    const id = Number(req.params.id)
+    const produto = livro.find((produto) => produto.titulo == String(id))
 
+    if (produto) {
+        const data = req.body
+        produto.titulo = data.titulo
+        produto.autor = data.autor
+        produto.anoPublicacao = data.anoPublicacao
+        produto.categoria = data.categoria
+        produto.disponivel = data.disponivel
+        res.status(200).json(produto)
+
+    } else {
+        res.status(404).json({ message: 'Livro não encontrado' })
+
+    }
 })
 
 router.delete("/:id", (req: Request, res: Response) => {
+    const id = Number(req.params.id)
+    const livros = livro.find((livros) => livros.titulo == String(id))
 
+    if (!livros) {
+        res.status(404).json({ message: 'Produto não encontrado' })
+
+    } else {
+        livro = livro.filter((livros) => livros.titulo != String(id))
+        res.status(200).json({ message: 'Livro deletado com sucesso' })
+
+    }
 })
 
 
