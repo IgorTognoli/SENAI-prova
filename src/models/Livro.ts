@@ -23,5 +23,19 @@ export class Livro {
         this.anoPublicacao = anoPublicacao;
         this.categoria = categoria;
         this.disponivel = disponivel;
+
+
+
+        const livro = new Livro(
+            1,
+            'Pequeno Principe',
+            'Igor Tognoli',
+            2025,
+            'ficcao',
+            true,
+        );
+
+
     }
+
 }
